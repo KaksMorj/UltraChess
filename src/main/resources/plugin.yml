@@ -1,0 +1,15 @@
+name: ultrachess
+version: 1.0
+main: com.ultrachess.UltraChessPlugin
+api-version: 1.19
+description: THE BEST FUCKING CHESS PLUGIN EVER MADE
+commands:
+  chessboard:
+    description: Creates a chessboard structure at the player's location
+    usage: /chessboard
+  resetboard:
+    description: Resets the chess board to its initial state and deletes pre-existing structures.
+    usage: /resetboard
+  getcontrolleritems:
+    description: Gives the player the chess controller items.
+    usage: /getcontrolleritems
