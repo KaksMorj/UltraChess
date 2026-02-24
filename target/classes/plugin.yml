@@ -4,12 +4,15 @@ main: com.ultrachess.UltraChessPlugin
 api-version: 1.19
 description: THE BEST FUCKING CHESS PLUGIN EVER MADE
 commands:
-  chessboard:
-    description: Creates a chessboard structure at the player's location
-    usage: /chessboard
+  creategame:
+    description: Create a new chess game
+    usage: /creategame
+  joingame:
+    description: Join an existing chess game
+    usage: /joingame <player>
   resetboard:
-    description: Resets the chess board to its initial state and deletes pre-existing structures.
+    description: Reset the chess board to its initial state
     usage: /resetboard
-  getcontrolleritems:
-    description: Gives the player the chess controller items.
-    usage: /getcontrolleritems
+  finishgame:
+    description: Finish your current game and delete board
+    usage: /finishgame

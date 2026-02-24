@@ -2,33 +2,70 @@ package com.ultrachess;
 
 import java.util.UUID;
 
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 import com.github.bhlangonijr.chesslib.Board;
-import com.github.bhlangonijr.chesslib.Piece;
-import com.github.bhlangonijr.chesslib.Side;
 import com.github.bhlangonijr.chesslib.move.Move;
 
 public class ChessGame {
     private final UUID gameId;
-    private final Player whitePlayer;
-    private final Player blackPlayer;
+    private Player whitePlayer;
+    private Player blackPlayer;
     private final Board board;
-    private Side currentTurn = Side.WHITE;
-    private GameStatus status = GameStatus.ACTIVE;
+    private GameStatus status;
+    private Move promotionMove;
+    Location chessBoardLocation;
     
-    public ChessGame(Player whitePlayer, Player blackPlayer) {
+    public ChessGame(Player hostPlayer, Location chessBoardLocation) {
         this.gameId = UUID.randomUUID();
-        this.whitePlayer = whitePlayer;
-        this.blackPlayer = blackPlayer;
+        this.whitePlayer = hostPlayer;
+        this.chessBoardLocation = chessBoardLocation;
         this.board = new Board();
     }
 
     public UUID getGameId() {
         return gameId;
     }
-    
+
+    public Player getWhitePlayer() {
+        return whitePlayer;
+    }
+
+    public Player getBlackPlayer() {
+        return blackPlayer;
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public GameStatus getStatus() {
+        return status;
+    }
+
+    public Location getChessBoardLocation() {
+        return chessBoardLocation;
+    }
+
+    public Move getPromotionMove() {
+        return promotionMove;
+    }
+
+    public void setBlackPlayer(Player blackPlayer) {
+        this.blackPlayer = blackPlayer;
+        this.status = GameStatus.ACTIVE;
+    }
+
+    public void setPromotionMove(Move promotionMove) {
+        this.promotionMove = promotionMove;
+    }
+
+    public void setGameStatus(GameStatus status) {
+        this.status = status;
+    }
+
     public enum GameStatus {
-        ACTIVE, CHECK, CHECKMATE, STALEMATE, DRAW
+        CREATED, ACTIVE, FINISHED
     }
 }

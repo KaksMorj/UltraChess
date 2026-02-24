@@ -1,3 +1,11 @@
-C:\MCdev\Plugins\demo\src\main\java\com\ultrachess\UltraChessPlugin.java
-C:\MCdev\Plugins\demo\src\main\java\com\ultrachess\StructureBuilder.java
-C:\MCdev\Plugins\demo\src\main\java\com\ultrachess\ChessController.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\ChessGame.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\WorldBuilder.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\UltraChessPlugin.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\LocationHelper.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\GameManager.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\Store.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\ChessController.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\PieceSelector.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\StructureBuilder.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\ItemEventHandler.java
+C:\MCdev\Plugins\UltraChess\src\main\java\com\ultrachess\ChessErrors.java
