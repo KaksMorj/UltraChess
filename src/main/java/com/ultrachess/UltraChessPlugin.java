@@ -1,6 +1,7 @@
 package com.ultrachess;
 
 import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -19,14 +20,20 @@ public class UltraChessPlugin extends JavaPlugin {
         Store store = new Store();
         ChessController chessController = new ChessController();
         WorldBuilder worldBuilder = new WorldBuilder(store);
-        gameManager = new GameManager(store, worldBuilder, chessController);
-        PieceSelector pieceSelector = new PieceSelector(store, gameManager);
+        VisualizationManager visualizationManager = new VisualizationManager(store);
+        gameManager = new GameManager(store, worldBuilder, chessController, visualizationManager);
+        PieceSelector pieceSelector = new PieceSelector(store, gameManager, visualizationManager);
         ItemEventHandler itemEventHandler = new ItemEventHandler(pieceSelector);
 
         File structuresFolder = new File(getDataFolder(), "structures");
         StructureManager structureManager = getServer().getStructureManager();
 
         Bukkit.getPluginManager().registerEvents(itemEventHandler, this);
+
+        for (World world : Bukkit.getWorlds()) {
+            world.setFullTime(6000);
+            world.setGameRule(org.bukkit.GameRules.ADVANCE_TIME, false);
+        }
 
         if (!structuresFolder.exists()) {
             structuresFolder.mkdirs();

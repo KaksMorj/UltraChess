@@ -16,11 +16,13 @@ public class GameManager {
     private Store store;
     private WorldBuilder worldBuilder;
     private ChessController chessController;
+    private VisualizationManager visualizationManager;
 
-    public GameManager(Store store, WorldBuilder worldBuilder, ChessController chessController) {
+    public GameManager(Store store, WorldBuilder worldBuilder, ChessController chessController, VisualizationManager visualizationManager) {
         this.store = store;
         this.worldBuilder = worldBuilder;
         this.chessController = chessController;
+        this.visualizationManager = visualizationManager;
     }
     
     public void createGame(CommandSender sender) {
@@ -28,10 +30,15 @@ public class GameManager {
 
         if (store.getPlayerGame(hostPlayer) != null) {
             ChessErrors.ALREADY_PLAYING.sendTo(hostPlayer);
-            return;
         }
 
         Location chessBoardLocation = hostPlayer.getLocation().clone().add(0, -1, 0);
+
+        if (worldBuilder.isIntersecting(chessBoardLocation)) {
+            ChessErrors.INTERSECTING.sendTo(hostPlayer);
+            return;
+        }
+
         UltraChessPlugin.log("Creating game for player " + hostPlayer.getName() + " at location " + chessBoardLocation.toString());
         ChessGame game = new ChessGame(hostPlayer, chessBoardLocation);
         worldBuilder.buildChessBoard(hostPlayer.getLocation().clone());
@@ -53,6 +60,11 @@ public class GameManager {
             ChessErrors.GAME_IS_FULL.sendTo(hostPlayer);
             return;
         }
+
+        if (store.getPlayerGame(player) != null) {
+            ChessErrors.ALREADY_PLAYING.sendTo(player);
+            return;
+        }
         
         game.setBlackPlayer(player);
         store.addPlayerGame(player, game);
@@ -60,6 +72,9 @@ public class GameManager {
         chessController.giveControllerItems(player);
         chessController.giveControllerItems(whitePlayer);
         game.setGameStatus(ChessGame.GameStatus.ACTIVE);
+
+        visualizationManager.sendGameTitle(player, VisualizationManager.TitleType.GAME_START, "Black");
+        visualizationManager.sendGameTitle(hostPlayer, VisualizationManager.TitleType.GAME_START, "White");
     }
 
     public void resetBoard(CommandSender sender) {
@@ -118,7 +133,46 @@ public class GameManager {
         } else {
             worldBuilder.movePiece(game.getGameId(), move, null, null);
         }
+        
         game.getBoard().doMove(move);
+
+        Player white = game.getWhitePlayer();
+        Player black = game.getBlackPlayer();
+
+        if (game.getBoard().isKingAttacked()) {
+            if (player == white) {
+                visualizationManager.sendGameTitle(black, VisualizationManager.TitleType.CHECK);
+            } else {
+                visualizationManager.sendGameTitle(white, VisualizationManager.TitleType.CHECK);
+            }
+        }
+
+        if (game.getBoard().isMated()) {
+            String winner = "Black";
+            if (game.getBoard().getSideToMove() == Side.BLACK) winner = "White";  
+            visualizationManager.sendGameTitle(black, VisualizationManager.TitleType.CHECKMATE, winner);
+            visualizationManager.sendGameTitle(white, VisualizationManager.TitleType.CHECKMATE, winner);
+        }
+
+        if (game.getBoard().isStaleMate()) {
+            visualizationManager.sendGameTitle(black, VisualizationManager.TitleType.STALEMATE);
+            visualizationManager.sendGameTitle(white, VisualizationManager.TitleType.STALEMATE);
+        }
+
+        if (game.getBoard().isRepetition()) {
+            visualizationManager.sendGameTitle(black, VisualizationManager.TitleType.REPETITION);
+            visualizationManager.sendGameTitle(white, VisualizationManager.TitleType.REPETITION);
+        }
+
+        if (game.getBoard().isInsufficientMaterial()) {
+            visualizationManager.sendGameTitle(black, VisualizationManager.TitleType.INSUFFICIENT);
+            visualizationManager.sendGameTitle(white, VisualizationManager.TitleType.INSUFFICIENT);
+        }
+
+        if (game.getBoard().getHalfMoveCounter() >= 100) {
+            visualizationManager.sendGameTitle(black, VisualizationManager.TitleType.DRAW);
+            visualizationManager.sendGameTitle(white, VisualizationManager.TitleType.DRAW);
+        }
     }
 
     public void pickPromotion(Player player, Move move) {

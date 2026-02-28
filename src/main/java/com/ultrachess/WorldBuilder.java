@@ -3,11 +3,9 @@ package com.ultrachess;
 import java.util.Random;
 import java.util.UUID;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.structure.Mirror;
 import org.bukkit.block.structure.StructureRotation;
-import org.bukkit.command.CommandSender;
 import org.bukkit.structure.Structure;
 
 import com.github.bhlangonijr.chesslib.Board;
@@ -21,6 +19,8 @@ import com.sk89q.worldedit.bukkit.BukkitAdapter;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.CuboidRegion;
 import com.sk89q.worldedit.world.block.BlockTypes;
+
+import java.awt.Rectangle;
 
 public class WorldBuilder {
     private Store store;
@@ -116,7 +116,6 @@ public class WorldBuilder {
         Location chessBoardLocation = game.getChessBoardLocation();
         pieceName = (board.getSideToMove() == Side.BLACK) ? ("black_" + pieceName) : ("white_" + pieceName);
 
-        Location fromLocation = LocationHelper.convertChessNotationToLocation(chessBoardLocation, from.toString());
         Location toLocation = LocationHelper.convertChessNotationToLocation(chessBoardLocation, to.toString());
 
         StructureBuilder.removePiece(chessBoardLocation, from);
@@ -192,5 +191,40 @@ public class WorldBuilder {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public boolean isIntersecting(Location chessBoardLocation) {
+
+        int x1 = (int) chessBoardLocation.getX() - 5;
+        int y1 = (int) chessBoardLocation.getZ() - 5;
+        int x2 = (int) chessBoardLocation.getX() + 70;
+        int y2 = (int) chessBoardLocation.getZ() + 70;
+        
+        for (UUID gameId : store.getGames().keySet()) {
+
+            Location chessBoardLocation1 = store.getGame(gameId).getChessBoardLocation();
+            
+            int x3 = (int) chessBoardLocation1.getX() - 5;
+            int y3 = (int) chessBoardLocation1.getZ() - 5;
+            int x4 = (int) chessBoardLocation1.getX() + 70;
+            int y4 = (int) chessBoardLocation1.getZ() + 70;
+            
+            UltraChessPlugin.log("x1: " + x1 + "y1: " + y1 + "x2: " + x2 + "y2: " + y2);
+            UltraChessPlugin.log("x3: " + x3 + "y3: " + y3 + "x4: " + x4 + "y4: " + y4);
+
+            Rectangle rect1 = createRectangle(x1, y1, x2, y2);
+            Rectangle rect2 = createRectangle(x3, y3, x4, y4);
+            
+            if (rect1.intersects(rect2)) return true;
+        }
+        return false;
+    }
+
+    private static Rectangle createRectangle(int x1, int y1, int x2, int y2) {
+        int x = Math.min(x1, x2);
+        int y = Math.min(y1, y2);
+        int width = Math.abs(x2 - x1);
+        int height = Math.abs(y2 - y1);
+        return new Rectangle(x, y, width, height);
     }
 }

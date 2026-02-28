@@ -32,6 +32,6 @@ public class ItemEventHandler implements Listener {
         
         ItemStack item = event.getItem();
 
-        pieceSelector.determineAction(player, item);
+        pieceSelector.handleAction(player, item);
     }
 }

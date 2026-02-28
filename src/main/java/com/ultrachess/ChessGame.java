@@ -15,6 +15,7 @@ public class ChessGame {
     private final Board board;
     private GameStatus status;
     private Move promotionMove;
+    private Move previousMove;
     Location chessBoardLocation;
     
     public ChessGame(Player hostPlayer, Location chessBoardLocation) {
@@ -22,6 +23,7 @@ public class ChessGame {
         this.whitePlayer = hostPlayer;
         this.chessBoardLocation = chessBoardLocation;
         this.board = new Board();
+        this.status = GameStatus.CREATED;
     }
 
     public UUID getGameId() {
@@ -52,6 +54,10 @@ public class ChessGame {
         return promotionMove;
     }
 
+    public Move getPreviousMove() {
+        return previousMove;
+    }
+
     public void setBlackPlayer(Player blackPlayer) {
         this.blackPlayer = blackPlayer;
         this.status = GameStatus.ACTIVE;
@@ -63,6 +69,10 @@ public class ChessGame {
 
     public void setGameStatus(GameStatus status) {
         this.status = status;
+    }
+
+    public void setPreviousMove(Move previousMove) {
+        this.previousMove = previousMove;
     }
 
     public enum GameStatus {

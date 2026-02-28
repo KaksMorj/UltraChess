@@ -22,7 +22,9 @@ public enum ChessErrors {
     ALREADY_PLAYING("You want to join another game? Finish your current game first!"),
 
 
-    NULL_PROMOTION_MOVE("Cheating is bad! Try being good at chess bro)");
+    NULL_PROMOTION_MOVE("Cheating is bad! Try being good at chess bro)"),
+
+    INTERSECTING("You are to close to another board!");
 
 
 

@@ -19,6 +19,10 @@ public class Store {
         this.loadedStructures = new HashMap<>();
     }
 
+    public Map<UUID, ChessGame> getGames() {
+        return games;
+    }
+
     public ChessGame getGame(UUID gameId) {
         return games.get(gameId);
     }
