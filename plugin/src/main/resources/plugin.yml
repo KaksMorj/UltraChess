@@ -1,0 +1,18 @@
+name: ultrachess
+version: 1.0
+main: com.ultrachess.UltraChessPlugin
+api-version: 1.19
+description: THE BEST FUCKING CHESS PLUGIN EVER MADE
+commands:
+  creategame:
+    description: Create a new chess game
+    usage: /creategame [player]
+  joingame:
+    description: Join an existing chess game
+    usage: /joingame <gameId|player>
+  resetboard:
+    description: Reset the chess board to its initial state
+    usage: /resetboard
+  finishgame:
+    description: Finish your current game and delete board
+    usage: /finishgame
