@@ -1,7 +1,10 @@
 {
   "heavy_land": {
     "sounds": [
-      "ultrachess:heavy_land"
+      {
+        "name": "ultrachess:heavy_land",
+        "stream": false
+      }
     ]
   }
 }

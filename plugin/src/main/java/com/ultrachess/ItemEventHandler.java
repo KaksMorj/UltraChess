@@ -33,6 +33,9 @@ public class ItemEventHandler implements Listener {
         Player player = event.getPlayer();
         
         ItemStack item = event.getItem();
+        if (item == null || !item.hasItemMeta() || item.getItemMeta().customName() == null) {
+            return;
+        }
 
         pieceSelector.handleAction(player, item);
     }

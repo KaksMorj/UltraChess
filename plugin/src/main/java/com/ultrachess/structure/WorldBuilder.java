@@ -25,6 +25,8 @@ import com.ultrachess.game.ChessGame;
 import com.ultrachess.store.Store;
 import com.ultrachess.visualization.ParticleEffect;
 import com.ultrachess.visualization.ParticleHelper;
+import com.ultrachess.visualization.SoundEffect;
+import com.ultrachess.visualization.SoundHelper;
 
 import java.awt.Rectangle;
 
@@ -153,12 +155,14 @@ public class WorldBuilder {
             Location rookLocation = LocationHelper.convertChessNotationToLocation(chessBoardLocation, rookSquare.toString());
             rook.place(rookLocation.clone(), false, StructureRotation.NONE, Mirror.NONE, 0, 1.0f, new Random(1));
             ParticleHelper.spawnAt(rookLocation, ParticleEffect.HEAVY_PIECE_LANDING);
+            SoundHelper.playAt(rookLocation, SoundEffect.HEAVY_PIECE_LANDING);
         }
         
         Structure piece = store.getStructure(pieceName);
         pushPlayersToSquareEdge(toLocation);
         piece.place(toLocation.clone(), false, StructureRotation.NONE, Mirror.NONE, 0, 1.0f, new Random(1));
         ParticleHelper.spawnAt(toLocation, ParticleEffect.HEAVY_PIECE_LANDING);
+        SoundHelper.playAt(toLocation, SoundEffect.HEAVY_PIECE_LANDING);
     }
 
     public void promotePawn(UUID gameId, Square square, PieceType newType) {

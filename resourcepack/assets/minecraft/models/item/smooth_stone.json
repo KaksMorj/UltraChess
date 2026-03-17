@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/smooth_stone",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1003
+      },
+      "model": "ultrachess:item/promote_bishop"
+    }
+  ]
+}

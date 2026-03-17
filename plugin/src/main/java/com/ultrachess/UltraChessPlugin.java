@@ -11,6 +11,8 @@ import org.bukkit.structure.StructureManager;
 import com.ultrachess.game.ChessController;
 import com.ultrachess.game.GameManager;
 import com.ultrachess.game.PieceSelector;
+import com.ultrachess.resourcepack.ResourcePackListener;
+import com.ultrachess.resourcepack.ResourcePackManager;
 import com.ultrachess.store.Store;
 import com.ultrachess.structure.WorldBuilder;
 import com.ultrachess.visualization.VisualizationManager;
@@ -21,9 +23,12 @@ import java.io.IOException;
 public class UltraChessPlugin extends JavaPlugin {
 
     private GameManager gameManager;
+    private ResourcePackManager resourcePackManager;
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
+
         Store store = new Store();
         ChessController chessController = new ChessController();
         WorldBuilder worldBuilder = new WorldBuilder(store);
@@ -36,6 +41,16 @@ public class UltraChessPlugin extends JavaPlugin {
         StructureManager structureManager = getServer().getStructureManager();
 
         Bukkit.getPluginManager().registerEvents(itemEventHandler, this);
+        resourcePackManager = new ResourcePackManager(this);
+        Bukkit.getPluginManager().registerEvents(new ResourcePackListener(resourcePackManager), this);
+
+        if (!resourcePackManager.isConfigured()) {
+            getLogger().warning("Resource pack URL is not configured. Custom sounds and item textures will not load.");
+        } else {
+            for (org.bukkit.entity.Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                resourcePackManager.sendTo(onlinePlayer);
+            }
+        }
 
         for (World world : Bukkit.getWorlds()) {
             world.setFullTime(6000);

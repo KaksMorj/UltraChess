@@ -9,6 +9,10 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
 public class ChessController {
+    private static final int QUEEN_MODEL_DATA = 1001;
+    private static final int ROOK_MODEL_DATA = 1002;
+    private static final int BISHOP_MODEL_DATA = 1003;
+    private static final int KNIGHT_MODEL_DATA = 1004;
 
     public void givePromotionOptions(Player player) {
         player.getInventory().clear();
@@ -17,24 +21,28 @@ public class ChessController {
         ItemMeta queenMeta = queen.getItemMeta();
         Component component = Component.text("Promote to Queen").color(NamedTextColor.GOLD);
         queenMeta.customName(component);
+        queenMeta.setCustomModelData(QUEEN_MODEL_DATA);
         queen.setItemMeta(queenMeta);
         
         ItemStack rook = new ItemStack(Material.BRICKS);
         ItemMeta rookMeta = rook.getItemMeta();
         Component rookComponent = Component.text("Promote to Rook").color(NamedTextColor.GOLD);
         rookMeta.customName(rookComponent);
+        rookMeta.setCustomModelData(ROOK_MODEL_DATA);
         rook.setItemMeta(rookMeta);
         
         ItemStack bishop = new ItemStack(Material.SMOOTH_STONE);
         ItemMeta bishopMeta = bishop.getItemMeta();
         Component bishopComponent = Component.text("Promote to Bishop").color(NamedTextColor.GOLD);
         bishopMeta.customName(bishopComponent);
+        bishopMeta.setCustomModelData(BISHOP_MODEL_DATA);
         bishop.setItemMeta(bishopMeta);
         
         ItemStack knight = new ItemStack(Material.OAK_LOG);
         ItemMeta knightMeta = knight.getItemMeta();
         Component knightComponent = Component.text("Promote to Knight").color(NamedTextColor.GOLD);
         knightMeta.customName(knightComponent);
+        knightMeta.setCustomModelData(KNIGHT_MODEL_DATA);
         knight.setItemMeta(knightMeta);
         
         player.getInventory().setItem(0, queen);

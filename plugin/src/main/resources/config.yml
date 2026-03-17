@@ -1,0 +1,8 @@
+resource-pack:
+  # Direct HTTPS link to your resource pack zip.
+  url: ""
+  # SHA-1 hash of the zip (40 hex chars). Leave empty to skip hash validation.
+  sha1: ""
+  # If true, players must accept the pack to stay on server.
+  force: false
+  prompt: "UltraChess needs a resource pack for sounds and item icons."
